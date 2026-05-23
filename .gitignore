@@ -1,0 +1,9 @@
+# Build output
+/exhume
+/exhume.exe
+
+# Local scratch
+*.out
+.DS_Store
+.idea/
+.vscode/
