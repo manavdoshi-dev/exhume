@@ -1,0 +1,51 @@
+# Default exhume rule pack. Each rule is a provider-specific pattern; the
+# generic entropy detector runs separately. Patterns favour precision over
+# recall — a missed secret is better than drowning the user in false positives.
+rules:
+  - id: aws-access-key-id
+    description: AWS Access Key ID
+    provider: aws
+    regex: '\b(?:AKIA|ASIA)[0-9A-Z]{16}\b'
+
+  - id: aws-secret-access-key
+    description: AWS Secret Access Key
+    provider: aws
+    regex: '(?i)aws_?secret_?access_?key["'']?\s*[:=]\s*["'']?(?P<secret>[A-Za-z0-9/+=]{40})'
+    keywords: ["aws", "secret"]
+
+  - id: github-pat
+    description: GitHub Personal Access Token
+    provider: github
+    regex: '\bghp_[0-9A-Za-z]{36}\b'
+
+  - id: github-fine-grained-pat
+    description: GitHub Fine-grained PAT
+    provider: github
+    regex: '\bgithub_pat_[0-9A-Za-z_]{82}\b'
+
+  - id: stripe-secret-key
+    description: Stripe Secret Key
+    provider: stripe
+    regex: '\bsk_live_[0-9a-zA-Z]{24,}\b'
+
+  - id: slack-token
+    description: Slack Token
+    provider: slack
+    regex: '\bxox[baprs]-[0-9A-Za-z-]{10,}\b'
+
+  - id: google-api-key
+    description: Google API Key
+    provider: google
+    regex: '\bAIza[0-9A-Za-z\-_]{35}\b'
+
+  - id: private-key
+    description: Private Key block
+    provider: ""
+    regex: '-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----'
+
+  - id: generic-api-key
+    description: Generic high-entropy assignment near a secret-like keyword
+    provider: ""
+    regex: '(?i)(?:api[_-]?key|secret|token|passwd|password)["'']?\s*[:=]\s*["'']?(?P<secret>[A-Za-z0-9/+=_\-]{20,})'
+    entropy: 3.5
+    keywords: ["key", "secret", "token", "password", "passwd"]
